@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">calculater</string>
     <string name="zero">0</string>
-    <string name="clr">clr</string>
+    <string name="clr">AC</string>
     <string name="del">del</string>
     <string name="module">%</string>
     <string name="divide">/</string>
@@ -27,6 +27,14 @@
     <string name="data">Data</string>
     <string name="tax">Tax</string>
     <string name="mass">Mass</string>
+    <string name="speed">Speed</string>
+    <string name="time">Time</string>
+    <string name="volume">Volume</string>
+    <string name="pressure">Pressure</string>
+    <string name="energy">Energy</string>
     <string name="from_unit">From unit</string>
     <string name="to_unit">To unit</string>
+    <string name="from_label">FROM</string>
+    <string name="to_result_label">TO (RESULT)</string>
+    <string name="swap_indicator_desc">Swap or convert indicator</string>
 </resources>

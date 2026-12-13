@@ -98,6 +98,46 @@
                 android:checkable="true"
                 android:text="@string/mass" />
 
+            <com.google.android.material.chip.Chip
+                android:id="@+id/speed_chip"
+                style="@style/CustomChipStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/speed" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/time_chip"
+                style="@style/CustomChipStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/time" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/volume_chip"
+                style="@style/CustomChipStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/volume" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/pressure_chip"
+                style="@style/CustomChipStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/pressure" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/energy_chip"
+                style="@style/CustomChipStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checkable="true"
+                android:text="@string/energy" />
+
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
 
@@ -128,7 +168,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="FROM"
+                android:text="@string/from_label"
                 android:textColor="@color/text_muted"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -152,10 +192,12 @@
             <EditText
                 android:id="@+id/from_unit"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:background="@null"
                 android:gravity="center_vertical|start"
                 android:hint="@string/from_unit"
+                android:importantForAutofill="no"
                 android:inputType="numberDecimal"
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_muted"
@@ -191,7 +233,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="TO (RESULT)"
+                android:text="@string/to_result_label"
                 android:textColor="@color/primary_accent_light"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -215,7 +257,8 @@
             <TextView
                 android:id="@+id/To_unit"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
                 android:gravity="center_vertical|start"
                 android:hint="@string/to_unit"
                 android:textColor="@color/secondary_accent"

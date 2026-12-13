@@ -2,9 +2,7 @@ package pk.org.cas.calculater;
 
 public class UnitCalculation {
 
-
     public double convertArea(String fromUnit, String toUnit, double value) {
-
         double meters;
         switch (fromUnit) {
             case "Acres(ac)":
@@ -23,7 +21,6 @@ public class UnitCalculation {
                 return 0;
         }
 
-
         switch (toUnit) {
             case "Acres(ac)":
                 return meters / 4046.86;
@@ -38,9 +35,7 @@ public class UnitCalculation {
         }
     }
 
-
     public double convertLength(String fromUnit, String toUnit, double value) {
-
         double meters;
         switch (fromUnit) {
             case "Millimeter":
@@ -74,7 +69,6 @@ public class UnitCalculation {
     }
 
     public double convertTemperature(String fromUnit, String toUnit, double value) {
-
         double celsius;
         switch (fromUnit) {
             case "Fahrenheit":
@@ -90,7 +84,6 @@ public class UnitCalculation {
                 return 0;
         }
 
-
         switch (toUnit) {
             case "Fahrenheit":
                 return (celsius * 9 / 5) + 32;
@@ -103,11 +96,8 @@ public class UnitCalculation {
         }
     }
 
-
     public double convertData(String fromUnit, String toUnit, double value) {
-
         double bytes;
-
         switch (fromUnit) {
             case "Byte":
                 bytes = value;
@@ -128,7 +118,6 @@ public class UnitCalculation {
                 return 0;
         }
 
-
         switch (toUnit) {
             case "Byte":
                 return bytes;
@@ -145,10 +134,8 @@ public class UnitCalculation {
         }
     }
 
-
     public double taxCalculate(String fromUnit, String toUnit, double value) {
         double decimal;
-
         if (fromUnit.equals("Percentage")) {
             decimal = value / 100.0;
         } else {
@@ -161,7 +148,6 @@ public class UnitCalculation {
             return decimal;
         }
     }
-
 
     public double massCalculate(String fromUnit, String toUnit, double value) {
         double grams;
@@ -191,4 +177,173 @@ public class UnitCalculation {
         }
     }
 
+    public double convertSpeed(String fromUnit, String toUnit, double value) {
+        double mps;
+        switch (fromUnit) {
+            case "Meter/second":
+                mps = value;
+                break;
+            case "Kilometer/hour":
+                mps = value / 3.6;
+                break;
+            case "Miles/hour":
+                mps = value / 2.23694;
+                break;
+            case "Knot":
+                mps = value / 1.94384;
+                break;
+            default:
+                return 0;
+        }
+
+        switch (toUnit) {
+            case "Meter/second":
+                return mps;
+            case "Kilometer/hour":
+                return mps * 3.6;
+            case "Miles/hour":
+                return mps * 2.23694;
+            case "Knot":
+                return mps * 1.94384;
+            default:
+                return 0;
+        }
+    }
+
+    public double convertTime(String fromUnit, String toUnit, double value) {
+        double seconds;
+        switch (fromUnit) {
+            case "Second":
+                seconds = value;
+                break;
+            case "Minute":
+                seconds = value * 60.0;
+                break;
+            case "Hour":
+                seconds = value * 3600.0;
+                break;
+            case "Day":
+                seconds = value * 86400.0;
+                break;
+            case "Week":
+                seconds = value * 604800.0;
+                break;
+            default:
+                return 0;
+        }
+
+        switch (toUnit) {
+            case "Second":
+                return seconds;
+            case "Minute":
+                return seconds / 60.0;
+            case "Hour":
+                return seconds / 3600.0;
+            case "Day":
+                return seconds / 86400.0;
+            case "Week":
+                return seconds / 604800.0;
+            default:
+                return 0;
+        }
+    }
+
+    public double convertVolume(String fromUnit, String toUnit, double value) {
+        double liters;
+        switch (fromUnit) {
+            case "Milliliter":
+                liters = value / 1000.0;
+                break;
+            case "Liter":
+                liters = value;
+                break;
+            case "Cubic Meter":
+                liters = value * 1000.0;
+                break;
+            case "Gallon":
+                liters = value / 0.264172;
+                break;
+            default:
+                return 0;
+        }
+
+        switch (toUnit) {
+            case "Milliliter":
+                return liters * 1000.0;
+            case "Liter":
+                return liters;
+            case "Cubic Meter":
+                return liters / 1000.0;
+            case "Gallon":
+                return liters * 0.264172;
+            default:
+                return 0;
+        }
+    }
+
+    public double convertPressure(String fromUnit, String toUnit, double value) {
+        double pascals;
+        switch (fromUnit) {
+            case "Pascal":
+                pascals = value;
+                break;
+            case "Bar":
+                pascals = value * 100000.0;
+                break;
+            case "PSI":
+                pascals = value * 6894.76;
+                break;
+            case "Atmosphere":
+                pascals = value * 101325.0;
+                break;
+            default:
+                return 0;
+        }
+
+        switch (toUnit) {
+            case "Pascal":
+                return pascals;
+            case "Bar":
+                return pascals / 100000.0;
+            case "PSI":
+                return pascals / 6894.76;
+            case "Atmosphere":
+                return pascals / 101325.0;
+            default:
+                return 0;
+        }
+    }
+
+    public double convertEnergy(String fromUnit, String toUnit, double value) {
+        double joules;
+        switch (fromUnit) {
+            case "Joule":
+                joules = value;
+                break;
+            case "Kilojoule":
+                joules = value * 1000.0;
+                break;
+            case "Calorie":
+                joules = value * 4.184;
+                break;
+            case "Kilocalorie":
+                joules = value * 4184.0;
+                break;
+            default:
+                return 0;
+        }
+
+        switch (toUnit) {
+            case "Joule":
+                return joules;
+            case "Kilojoule":
+                return joules / 1000.0;
+            case "Calorie":
+                return joules / 4.184;
+            case "Kilocalorie":
+                return joules / 4184.0;
+            default:
+                return 0;
+        }
+    }
 }

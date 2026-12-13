@@ -1,6 +1,5 @@
 package pk.org.cas.calculater;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -29,7 +28,6 @@ public class unitCalculate extends AppCompatActivity {
     Map<String, String[]> unitMap;
     UnitCalculation unitCalculation;
 
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,7 +51,6 @@ public class unitCalculate extends AppCompatActivity {
 
         initUnitData();
 
-
         chipGroup.setOnCheckedStateChangeListener(new ChipGroup.OnCheckedStateChangeListener() {
             @Override
             public void onCheckedChanged(ChipGroup group, java.util.List<Integer> checkedIds) {
@@ -68,7 +65,6 @@ public class unitCalculate extends AppCompatActivity {
             }
         });
 
-
         from_unit.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -80,7 +76,6 @@ public class unitCalculate extends AppCompatActivity {
             public void afterTextChanged(Editable s) {}
         });
 
-
         AdapterView.OnItemSelectedListener spinnerListener = new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -91,7 +86,6 @@ public class unitCalculate extends AppCompatActivity {
         };
         spinner_one.setOnItemSelectedListener(spinnerListener);
         spinner_2.setOnItemSelectedListener(spinnerListener);
-
 
         if (chipGroup.getChildCount() > 0) {
             Chip firstChip = (Chip) chipGroup.getChildAt(0);
@@ -105,9 +99,14 @@ public class unitCalculate extends AppCompatActivity {
         unitMap.put("Area", new String[]{"Acres(ac)", "Square Foot", "Square Inch", "Square Meter"});
         unitMap.put("Length", new String[]{"Millimeter", "Centimeter", "Meter", "Kilometer"});
         unitMap.put("Temperature", new String[]{"Celsius", "Fahrenheit", "Kelvin"});
-        unitMap.put("Data", new String[]{"Byte", "Kilobyte", "Megabyte", "Gigabyte"});
+        unitMap.put("Data", new String[]{"Byte", "Kilobyte", "Megabyte", "Gigabyte", "Terabyte"});
         unitMap.put("Tax", new String[]{"Percentage", "Decimal"});
         unitMap.put("Mass", new String[]{"Milligram", "Gram", "Kilogram"});
+        unitMap.put("Speed", new String[]{"Meter/second", "Kilometer/hour", "Miles/hour", "Knot"});
+        unitMap.put("Time", new String[]{"Second", "Minute", "Hour", "Day", "Week"});
+        unitMap.put("Volume", new String[]{"Milliliter", "Liter", "Cubic Meter", "Gallon"});
+        unitMap.put("Pressure", new String[]{"Pascal", "Bar", "PSI", "Atmosphere"});
+        unitMap.put("Energy", new String[]{"Joule", "Kilojoule", "Calorie", "Kilocalorie"});
     }
 
     private void updateSpinnerData(String category) {
@@ -160,6 +159,21 @@ public class unitCalculate extends AppCompatActivity {
                     break;
                 case "Mass":
                     result = unitCalculation.massCalculate(fromUnit, toUnit, value);
+                    break;
+                case "Speed":
+                    result = unitCalculation.convertSpeed(fromUnit, toUnit, value);
+                    break;
+                case "Time":
+                    result = unitCalculation.convertTime(fromUnit, toUnit, value);
+                    break;
+                case "Volume":
+                    result = unitCalculation.convertVolume(fromUnit, toUnit, value);
+                    break;
+                case "Pressure":
+                    result = unitCalculation.convertPressure(fromUnit, toUnit, value);
+                    break;
+                case "Energy":
+                    result = unitCalculation.convertEnergy(fromUnit, toUnit, value);
                     break;
             }
 

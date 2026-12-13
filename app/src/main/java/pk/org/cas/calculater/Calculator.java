@@ -149,7 +149,7 @@ public class Calculator {
             }
         }
 
-        // Second pass: +, -
+
         for (int i = 0; i < operators.size(); i++) {
             char op = operators.get(i);
             double num1 = numbers.get(i);
@@ -158,7 +158,7 @@ public class Calculator {
 
             if (op == '+') {
                 res = num1 + num2;
-            } else { // '-'
+            } else {
                 res = num1 - num2;
             }
 
