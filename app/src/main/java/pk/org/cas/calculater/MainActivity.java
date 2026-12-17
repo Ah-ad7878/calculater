@@ -14,7 +14,7 @@ import com.google.android.material.button.MaterialButton;
 public class MainActivity extends AppCompatActivity {
 
     TextView ed_screen, tv_expression;
-    MaterialButton mb_clear, mb_del, mb_modules, mb_divide, mb_multiply, mb_subtract, mb_add, mb_equal, mb_one, mb_two, mb_three, mb_four, mb_five, mb_six, mb_seven, mb_eight, mb_nine, mb_zero, mb_dot, unit_measure;
+    MaterialButton mb_clear, mb_del, mb_modules, mb_divide, mb_multiply, mb_subtract, mb_add, mb_equal, mb_one, mb_two, mb_three, mb_four, mb_five, mb_six, mb_seven, mb_eight, mb_nine, mb_zero, mb_dot, unit_measure,btn_currency;
 
     private boolean isResultShown = false;
 
@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
         mb_nine = findViewById(R.id.mb_nine);
         mb_zero = findViewById(R.id.mb_zero);
         unit_measure = findViewById(R.id.unit_measure);
+        btn_currency = findViewById(R.id.btn_currency);
 
         if (savedInstanceState != null) {
             tv_expression.setText(savedInstanceState.getString("saved_expression", ""));
@@ -58,6 +59,13 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, unitCalculate.class);
                 startActivity(intent);
+            }
+        });
+
+        btn_currency.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(MainActivity.this, CurrencyActivity.class));
             }
         });
 

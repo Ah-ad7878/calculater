@@ -83,6 +83,22 @@
             app:layout_constraintStart_toStartOf="@id/display_container"
             app:layout_constraintTop_toBottomOf="@id/display_container" />
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_currency"
+            style="@style/material_button_unit_measure"
+            android:layout_width="wrap_content"
+            android:layout_height="46dp"
+            android:layout_marginStart="8dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="@string/currency_btn_text"
+            app:icon="@drawable/ic_currency_24"
+            app:iconGravity="textStart"
+            app:iconSize="20dp"
+            app:iconTint="@color/secondary_accent"
+            app:layout_constraintStart_toEndOf="@id/unit_measure"
+            app:layout_constraintTop_toTopOf="@id/unit_measure" />
+
         <!-- Keypad Row 1: Clear, Del, %, / -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/mb_clear"
