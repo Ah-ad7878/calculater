@@ -1,365 +1,840 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fillViewport="true"
-    android:background="@color/bg_dark">
+    android:background="@color/bg_dark"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="16dp"
+    android:paddingBottom="16dp"
+    tools:context=".MainActivity">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/main"
-        android:layout_width="match_parent"
+    <!-- Top Display Card (Holds both Expression and Result) -->
+    <LinearLayout
+        android:id="@+id/display_container"
+        android:layout_width="0dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="24dp"
+        android:background="@drawable/edittext_background"
+        android:elevation="4dp"
+        android:gravity="bottom|end"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Top Line: Expression (e.g., sin(30)+cos(60)) -->
+        <TextView
+            android:id="@+id/tv_expression"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="start"
+            android:gravity="end"
+            android:maxLines="1"
+            android:scrollHorizontally="true"
+            android:text=""
+            android:textColor="@color/text_muted"
+            android:textSize="20sp" />
+
+        <!-- Bottom Line: Main Result / Input -->
+        <TextView
+            android:id="@+id/ed_screen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="end|center_vertical"
+            android:hint="@string/zero"
+            android:maxLines="1"
+            android:scrollHorizontally="true"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/text_muted"
+            android:textSize="36sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
+
+    <!-- Utility Row: Unit Converter, Currency, Scientific Toggle -->
+    <LinearLayout
+        android:id="@+id/utility_row"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="20dp"
-        tools:context=".MainActivity">
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal"
+        android:weightSum="3"
+        app:layout_constraintEnd_toEndOf="@id/display_container"
+        app:layout_constraintStart_toStartOf="@id/display_container"
+        app:layout_constraintTop_toBottomOf="@id/display_container">
 
-        <!-- Top Display Card (Holds both Expression and Result) -->
-        <LinearLayout
-            android:id="@+id/display_container"
-            android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_marginTop="40dp"
-            android:background="@drawable/edittext_background"
-            android:elevation="4dp"
-            android:gravity="bottom|end"
-            android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingTop="12dp"
-            android:paddingEnd="24dp"
-            android:paddingBottom="12dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent">
-
-            <!-- Top Line: Expression (e.g., 2+2) -->
-            <TextView
-                android:id="@+id/tv_expression"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="start"
-                android:gravity="end"
-                android:maxLines="1"
-                android:scrollHorizontally="true"
-                android:text=""
-                android:textColor="@color/text_muted"
-                android:textSize="20sp" />
-
-            <!-- Bottom Line: Main Result / Input -->
-            <TextView
-                android:id="@+id/ed_screen"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="end|center_vertical"
-                android:hint="@string/zero"
-                android:maxLength="50"
-                android:maxLines="1"
-                android:scrollHorizontally="true"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_muted"
-                android:textSize="40sp"
-                android:textStyle="bold" />
-
-        </LinearLayout>
-
-        <!-- Utility Row -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/unit_measure"
             style="@style/material_button_unit_measure"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="46dp"
-            android:layout_marginTop="16dp"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1.25"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
             android:text="@string/unit_converter"
+            app:autoSizeMaxTextSize="12sp"
+            app:autoSizeMinTextSize="8sp"
+            app:autoSizeTextType="uniform"
             app:icon="@drawable/baseline_scale_24"
             app:iconGravity="textStart"
-            app:iconSize="20dp"
-            app:iconTint="@color/secondary_accent"
-            app:layout_constraintStart_toStartOf="@id/display_container"
-            app:layout_constraintTop_toBottomOf="@id/display_container" />
+            app:iconPadding="2dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/secondary_accent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_currency"
             style="@style/material_button_unit_measure"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="46dp"
-            android:layout_marginStart="8dp"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
+            android:layout_weight="1.0"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
             android:text="@string/currency_btn_text"
+            app:autoSizeMaxTextSize="12sp"
+            app:autoSizeMinTextSize="8sp"
+            app:autoSizeTextType="uniform"
             app:icon="@drawable/ic_currency_24"
             app:iconGravity="textStart"
-            app:iconSize="20dp"
-            app:iconTint="@color/secondary_accent"
-            app:layout_constraintStart_toEndOf="@id/unit_measure"
-            app:layout_constraintTop_toTopOf="@id/unit_measure" />
-
-        <!-- Keypad Row 1: Clear, Del, %, / -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_clear"
-            style="@style/material_button_clear"
-            android:layout_width="0dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/clr"
-            app:layout_constraintEnd_toStartOf="@id/mb_del"
-            app:layout_constraintHorizontal_chainStyle="spread"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/unit_measure" />
+            app:iconPadding="2dp"
+            app:iconSize="18dp"
+            app:iconTint="@color/secondary_accent" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_del"
-            style="@style/material_button_clear"
+            android:id="@+id/btn_scientific"
+            style="@style/material_button_unit_measure"
             android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/del"
-            app:layout_constraintBottom_toBottomOf="@id/mb_clear"
-            app:layout_constraintEnd_toStartOf="@id/mb_modules"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_clear"
-            app:layout_constraintTop_toTopOf="@id/mb_clear" />
+            android:layout_height="46dp"
+            android:layout_marginStart="3dp"
+            android:layout_weight="0.75"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeMinTextSize="8sp"
+            android:autoSizeTextType="uniform"
+            android:maxLines="1"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:text="√ π e"
+            android:textAllCaps="false"
+            android:textColor="@color/secondary_accent"
+            app:autoSizeMaxTextSize="12sp"
+            app:autoSizeMinTextSize="8sp"
+            app:autoSizeTextType="uniform"
+            app:iconPadding="0dp" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_modules"
-            style="@style/material_button_operator"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/module"
-            app:layout_constraintBottom_toBottomOf="@id/mb_clear"
-            app:layout_constraintEnd_toStartOf="@id/mb_divide"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_del"
-            app:layout_constraintTop_toTopOf="@id/mb_clear" />
+    </LinearLayout>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_divide"
-            style="@style/material_button_operator"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:text="@string/divide"
-            app:layout_constraintBottom_toBottomOf="@id/mb_clear"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_modules"
-            app:layout_constraintTop_toTopOf="@id/mb_clear" />
+    <!-- Dynamic Auto-Resizing Keypad Container -->
+    <LinearLayout
+        android:id="@+id/keypad_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/utility_row">
 
-        <!-- Keypad Row 2: 7, 8, 9, * -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_seven"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/seven"
-            app:layout_constraintEnd_toStartOf="@id/mb_eight"
-            app:layout_constraintHorizontal_chainStyle="spread"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/mb_clear" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_eight"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/Eight"
-            app:layout_constraintBottom_toBottomOf="@id/mb_seven"
-            app:layout_constraintEnd_toStartOf="@id/mb_nine"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_seven"
-            app:layout_constraintTop_toTopOf="@id/mb_seven" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_nine"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/Nine"
-            app:layout_constraintBottom_toBottomOf="@id/mb_seven"
-            app:layout_constraintEnd_toStartOf="@id/mb_multiply"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_eight"
-            app:layout_constraintTop_toTopOf="@id/mb_seven" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_multiply"
-            style="@style/material_button_operator"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:text="@string/multiply"
-            app:layout_constraintBottom_toBottomOf="@id/mb_seven"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_nine"
-            app:layout_constraintTop_toTopOf="@id/mb_seven" />
-
-        <!-- Keypad Row 3: 4, 5, 6, - -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_four"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/four"
-            app:layout_constraintEnd_toStartOf="@id/mb_five"
-            app:layout_constraintHorizontal_chainStyle="spread"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/mb_seven" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_five"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/five"
-            app:layout_constraintBottom_toBottomOf="@id/mb_four"
-            app:layout_constraintEnd_toStartOf="@id/mb_six"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_four"
-            app:layout_constraintTop_toTopOf="@id/mb_four" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_six"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/six"
-            app:layout_constraintBottom_toBottomOf="@id/mb_four"
-            app:layout_constraintEnd_toStartOf="@id/mb_subtract"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_five"
-            app:layout_constraintTop_toTopOf="@id/mb_four" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_subtract"
-            style="@style/material_button_operator"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:text="@string/subtract"
-            app:layout_constraintBottom_toBottomOf="@id/mb_four"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_six"
-            app:layout_constraintTop_toTopOf="@id/mb_four" />
-
-        <!-- Keypad Row 4: 1, 2, 3, + -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_one"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/one"
-            app:layout_constraintEnd_toStartOf="@id/mb_two"
-            app:layout_constraintHorizontal_chainStyle="spread"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/mb_four" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_two"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/Two"
-            app:layout_constraintBottom_toBottomOf="@id/mb_one"
-            app:layout_constraintEnd_toStartOf="@id/mb_three"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_one"
-            app:layout_constraintTop_toTopOf="@id/mb_one" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_three"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/Three"
-            app:layout_constraintBottom_toBottomOf="@id/mb_one"
-            app:layout_constraintEnd_toStartOf="@id/mb_add"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_two"
-            app:layout_constraintTop_toTopOf="@id/mb_one" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_add"
-            style="@style/material_button_operator"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:text="@string/Add"
-            app:layout_constraintBottom_toBottomOf="@id/mb_one"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_three"
-            app:layout_constraintTop_toTopOf="@id/mb_one" />
-
-        <!-- Keypad Row 5: ., 0, = -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_dot"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/Dot"
-            app:layout_constraintEnd_toStartOf="@id/mb_zero"
-            app:layout_constraintHorizontal_chainStyle="spread"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/mb_one" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_zero"
-            style="@style/material_button"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:text="@string/Zero"
-            app:layout_constraintBottom_toBottomOf="@id/mb_dot"
-            app:layout_constraintEnd_toStartOf="@id/mb_equal"
-            app:layout_constraintHorizontal_weight="1"
-            app:layout_constraintStart_toEndOf="@id/mb_dot"
-            app:layout_constraintTop_toTopOf="@id/mb_dot" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mb_equal"
-            style="@style/equal"
-            android:layout_width="0dp"
-            android:layout_marginStart="6dp"
-            android:text="@string/Equal"
-            app:layout_constraintBottom_toBottomOf="@id/mb_dot"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_weight="2"
-            app:layout_constraintStart_toEndOf="@id/mb_zero"
-            app:layout_constraintTop_toTopOf="@id/mb_dot" />
-
-        <!-- Guidelines kept for compatibility -->
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            app:layout_constraintGuide_percent="0.05" />
-
-        <androidx.constraintlayout.widget.Guideline
-            android:id="@+id/guideline2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <!-- Expandable Scientific / Trigonometric Panel (Hidden by default, shares space when visible) -->
+        <LinearLayout
+            android:id="@+id/scientific_panel"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="4"
             android:orientation="vertical"
-            app:layout_constraintGuide_percent="0.00" />
+            android:visibility="gone">
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
-</ScrollView>
+            <!-- Row 1: 2nd, DEG/RAD, (, ) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_inv"
+                    style="@style/material_button_operator"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="2nd"
+                    android:textAllCaps="false"
+                    android:textSize="14sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_deg_rad"
+                    style="@style/material_button_operator"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="DEG"
+                    android:textSize="14sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_lparen"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="("
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_rparen"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text=")"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <!-- Row 2: sin, cos, tan, ! -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="6dp"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_sin"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="sin"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_cos"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="cos"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_tan"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="tan"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_fact"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="!"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <!-- Row 3: ln, log, 1/x, xʸ -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="6dp"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_ln"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="ln"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_log"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="log"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_inv_x"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="1/x"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_power"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="xʸ"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+
+            <!-- Row 4: √, x², π, e -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="6dp"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:weightSum="4">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_sqrt"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="√"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_square"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="x²"
+                    android:textAllCaps="false"
+                    android:textSize="15sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_pi"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="π"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/mb_e"
+                    style="@style/material_button"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="3dp"
+                    android:layout_weight="1"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    android:text="e"
+                    android:textAllCaps="false"
+                    android:textSize="16sp"
+                    android:autoSizeTextType="uniform"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMinTextSize="10sp"
+                    app:autoSizeMaxTextSize="16sp"
+                    app:cornerRadius="16dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Standard Keypad Row 1: Clear, Del, %, / -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_clear"
+                style="@style/material_button_clear"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/clr"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeMaxTextSize="20sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_del"
+                style="@style/material_button_clear"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/del"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeMaxTextSize="20sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_modules"
+                style="@style/material_button_operator"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/module"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="26sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_divide"
+                style="@style/material_button_operator"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:text="@string/divide"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="26sp" />
+        </LinearLayout>
+
+        <!-- Standard Keypad Row 2: 7, 8, 9, * -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_seven"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/seven"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_eight"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/Eight"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_nine"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/Nine"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_multiply"
+                style="@style/material_button_operator"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:text="@string/multiply"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="26sp" />
+        </LinearLayout>
+
+        <!-- Standard Keypad Row 3: 4, 5, 6, - -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_four"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/four"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_five"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/five"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_six"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/six"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_subtract"
+                style="@style/material_button_operator"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:text="@string/subtract"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="26sp" />
+        </LinearLayout>
+
+        <!-- Standard Keypad Row 4: 1, 2, 3, + -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_one"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/one"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_two"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/Two"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_three"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/Three"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_add"
+                style="@style/material_button_operator"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="1"
+                android:text="@string/Add"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="26sp" />
+        </LinearLayout>
+
+        <!-- Standard Keypad Row 5: ., 0, = -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_dot"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/Dot"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_zero"
+                style="@style/material_button"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:layout_weight="1"
+                android:text="@string/Zero"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="12sp"
+                app:autoSizeMaxTextSize="24sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/mb_equal"
+                style="@style/equal"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="3dp"
+                android:layout_weight="2"
+                android:text="@string/Equal"
+                android:autoSizeTextType="uniform"
+                app:autoSizeTextType="uniform"
+                app:autoSizeMinTextSize="14sp"
+                app:autoSizeMaxTextSize="28sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Guidelines kept for compatibility -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.05" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.00" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
